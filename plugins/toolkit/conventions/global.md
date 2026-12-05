@@ -30,6 +30,13 @@ session by the `toolkit` plugin.
 - Add a Mermaid diagram when a flow, state transition or validation path is
   hard to follow in prose.
 
+## Diagrams shown to the user
+
+A diagram shown to the user in the conversation (a plan, an explanation, a
+report) is published as an artifact with a drawn diagram, never as a Mermaid
+block, whatever a skill says. Mermaid stays in repo docs and PR bodies, where
+GitHub draws it.
+
 ## Demo and seed data
 
 If a change adds something a user can see, the project's demo or seed data must

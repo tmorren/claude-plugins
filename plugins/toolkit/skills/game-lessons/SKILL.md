@@ -45,8 +45,10 @@ skill, an art style's sheet, the `pushplay` plugin, or nowhere.
 Write each candidate as one line: the lesson, its evidence in this session, and
 its home. Then:
 
-- Search the skills for it (`grep -ri` across `plugins/`). Already said: drop
-  it. Contradicted: the fix is the lesson.
+- Search the skills for it (`grep -ri` across `plugins/`). Already said where
+  it belongs: drop it. Contradicted: the fix is the lesson. Said only in an
+  engine's skill (or one genre's sheet) but true for any game: the lesson is
+  its general form in the topic skill, leaving the engine's skill its specifics.
 - Drop anything that holds only for this game, or rests on a guess.
 - Check open pull requests on pushplay-kit whose title starts with `Lessons:`
   (`gh api 'repos/Visual-Zone-Development/pushplay-kit/pulls?state=open&per_page=100'`)
