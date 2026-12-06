@@ -37,6 +37,14 @@ report) is published as an artifact with a drawn diagram, never as a Mermaid
 block, whatever a skill says. Mermaid stays in repo docs and PR bodies, where
 GitHub draws it.
 
+## Steps the user has to do
+
+Whenever you ask the user to do something themselves (a setting, a button, a
+release, an approval), give the direct link to the exact page and the exact
+numbered steps: what to click or type, in order, with the button and field names
+as they appear. Never just name the place ("in Settings") or say "you'll need
+to…" without the link and steps. The user asked for this on 2026-12-06.
+
 ## Demo and seed data
 
 If a change adds something a user can see, the project's demo or seed data must
