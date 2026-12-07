@@ -1,6 +1,6 @@
 ---
 name: video-study
-description: Learn from videos cheaply - given a pasted channel or user (TikTok, Instagram, YouTube, X, Vimeo or any site yt-dlp supports) or a single video link, read captions and descriptions first, look at small contact sheets only for videos that teach something, write the techniques up as notes, and, once the user picks which, add them to the skills they belong in (game-craft and pushplay skills in pushplay-kit by default) as a pull request. Use when the user pastes a video or channel link and asks what can be learned from it, to "study this channel", or "watch these and improve the skills". Not for questions answered from docs or web pages (use research or deep-research), or for lessons from the session's own work (use game-lessons).
+description: Learn from videos cheaply - given a pasted channel or user (TikTok, Instagram, YouTube, X, Vimeo or any site yt-dlp supports) or a single video link, read captions and descriptions first, look at small contact sheets only for videos that teach something, write the techniques up as notes, and, once the user picks which, add them to the skills they belong in (game-craft and pushplay skills in pushplay-kit by default) as a pull request; AI and agent techniques (prompting, Claude Code workflows, skills, hooks, MCP, agent setups) go in the personal toolkit instead. Use when the user pastes a video or channel link and asks what can be learned from it, to "study this channel", or "watch these and improve the skills". Not for questions answered from docs or web pages (use research or deep-research), or for lessons from the session's own work (use game-lessons).
 ---
 
 # Study videos
@@ -85,7 +85,8 @@ ffmpeg -loglevel error -i <id>.mp4 -vf "fps=2,scale=240:-1,tile=4x4" <id>_sheet_
 
 Write `~/video-study/<source>/notes.md`: per video its link, title and a few
 bullet points (no transcripts). Then a **Candidates** list, one line each:
-the technique, the video it came from, and the skill it would go in.
+the technique, the video it came from, and where it would go (step 6): an
+existing skill by name, a new skill, or a global convention.
 
 For each candidate, `grep -ri` the target skills. Already said: drop it.
 Contradicted: flag it, since the fix may be the lesson, or the video may be wrong.
@@ -105,8 +106,16 @@ differences:
 - Title the pull request by what it adds (not `Lessons:`), and in its body link
   each change to the video it came from and credit the creator. The skill text itself carries no links or names of creators.
 
-**Anything else** (a skill in another repo, this toolkit): follow that repo's
-own rules for skills; for this toolkit, the `new-skill` skill.
+**AI and agent techniques** (prompting, Claude Code workflows, skills, hooks,
+subagents, MCP servers, agent setups) go in the personal toolkit,
+`tmorren/claude-plugins`. Add them through the `new-skill` skill, which first
+checks them against everything installed: often the right home is an existing
+skill, installed or in the toolkit, not a new one. A technique that changes how
+every session works is a candidate for the global conventions, and only with the
+user's explicit OK, as `new-skill` says. Credit the video in the commit message,
+not in the skill.
+
+**Anything else** (a skill in another repo): follow that repo's own rules for skills.
 
 Either way: write techniques in your own words, and copy no code or text from
 videos.
