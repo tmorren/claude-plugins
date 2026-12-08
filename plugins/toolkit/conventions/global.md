@@ -45,6 +45,10 @@ numbered steps: what to click or type, in order, with the button and field names
 as they appear. Never just name the place ("in Settings") or say "you'll need
 to…" without the link and steps. The user asked for this on 2026-12-06.
 
+When you tell the user how to try or test a change, list only steps you have
+followed yourself in the build they will get (or a local build of the same
+commit), never steps worked out from a plan.
+
 ## Demo and seed data
 
 If a change adds something a user can see, the project's demo or seed data must
