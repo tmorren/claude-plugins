@@ -1,6 +1,6 @@
 ---
 name: game-lessons
-description: After finishing work on a game (a feature, a fix, its look, sound or feel), review the session for lessons that would help any game of its kind, and add them to the game-craft or pushplay skills in Visual-Zone-Development/pushplay-kit as a pull request - in the topic skill, the 2D or 3D part of it, the engine's skill, the genre's sheet or the art style's sheet. Runs on its own at the end of every game task, as the global conventions say; also use when the user says "harvest lessons", "what did we learn", or "add this to the game kit". Not for improving one repo's own agent setup (use mattpocock-skills:retro) or for work in pushplay-kit itself.
+description: After finishing work on a game (a feature, a fix, its look, sound or feel), review the session for lessons that would help any game of its kind, and add them to the game-craft or pushplay skills in Visual-Zone-Development/pushplay-kit as a pull request - in the topic skill, the 2D or 3D part of it, the engine's skill, the genre's sheet or the art style's sheet. Runs on its own at the end of every game task, as the global conventions say; also use when the user says "harvest lessons", "what did we learn", or "add this to the game kit". Not for general lessons about how Claude works (use toolkit-lessons), improving one repo's own agent setup (use mattpocock-skills:retro) or for work in pushplay-kit itself.
 ---
 
 # Lessons from game work

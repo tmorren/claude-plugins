@@ -86,14 +86,19 @@ If the repo has `.github/pull_request_template.md`, follow it. Otherwise:
 This replaces the `pr` skill's Summary / Evidence / Merge Danger layout. Use
 plain language instead of glossary jargon.
 
-## Lessons from game work
+## Lessons from the session
 
-When you finish a task that changed a game (a feature, a fix, its look, sound
-or feel) and its checks pass, run the `toolkit:game-lessons` skill before your
-final report. A game is a repo or workshop folder with a `pushplay.json` or a
-`DESIGN.md`, or anything the user calls a game. The skill opens a pull request
-on pushplay-kit when the session taught something worth keeping: that pull
-request is the user's standing request. Skip it for work in pushplay-kit itself.
+When you finish a task that changed something and its checks pass, run these
+before your final report. Each opens a pull request when the session taught
+something worth keeping: that pull request is the user's standing request.
+
+1. If the task changed a game (a feature, a fix, its look, sound or feel), run
+   `toolkit:game-lessons` for the game-making lessons. A game is a repo or
+   workshop folder with a `pushplay.json` or a `DESIGN.md`, or anything the
+   user calls a game. Skip it for work in pushplay-kit itself.
+2. Always run `toolkit:toolkit-lessons` for everything else: how to work, test,
+   debug, review and ship, in any project. Skip it for work in claude-plugins
+   itself.
 
 ## Changing these conventions
 
