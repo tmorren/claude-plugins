@@ -46,6 +46,13 @@ report) is published as an artifact with a drawn diagram, never as a Mermaid
 block, whatever a skill says. Mermaid stays in repo docs and PR bodies, where
 GitHub draws it.
 
+## Screen and layout changes
+
+Before planning or building a change to how a screen looks or is laid out, draw
+two or three different options as mock-ups the user can see (a design canvas or
+page artifact) and let them pick one; a plan that describes a layout in words is
+not enough. The user asked for this on 2026-12-09.
+
 ## Steps the user has to do
 
 Whenever you ask the user to do something themselves (a setting, a button, a
