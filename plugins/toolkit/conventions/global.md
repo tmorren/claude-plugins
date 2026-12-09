@@ -28,6 +28,8 @@ session by the `toolkit` plugin.
 - While a dev server serves a long capture or test run, don't edit, merge or
   check out files it watches: a reload restarts the run. Do that git work in
   a separate `git worktree` and fast-forward once the run ends.
+- Run a suite that takes many minutes in the background with a time limit well
+  above its CI run time: the default limit can kill it near the end.
 
 ## Docs are part of done
 
@@ -96,6 +98,12 @@ If the repo has `.github/pull_request_template.md`, follow it. Otherwise:
 
 This replaces the `pr` skill's Summary / Evidence / Merge Danger layout. Use
 plain language instead of glossary jargon.
+
+When reviewing or merging several pull requests, check each against the base and
+each pair with `git merge-tree --write-tree --name-only A B`, which touches no
+files. Ones that bump the same version number or regenerate the same files
+conflict with each other: merge them one at a time, and renumber and rebuild the
+next on top before testing it.
 
 ## Lessons from the session
 
