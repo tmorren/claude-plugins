@@ -82,7 +82,8 @@ clearly separate from secrets. Flag any exposure during review.
 Agents write tickets in the `to-tickets` format (What to build / Blocked by /
 Acceptance criteria), using GitHub's native blocking and sub-issue links,
 including in repos that have `.github/ISSUE_TEMPLATE` forms. Those forms are
-for people filing issues in GitHub's web UI.
+for people filing issues in GitHub's web UI. `lesson-inbox` issues are notes,
+not tickets: they use the lessons skills' own format.
 
 ## Pull requests
 
@@ -114,17 +115,22 @@ next on top before testing it.
 
 ## Lessons from the session
 
-When you finish a task that changed something and its checks pass, run these
-before your final report. Each opens a pull request when the session taught
-something worth keeping: that pull request is the user's standing request.
+When a task that changed something is done and its checks pass, check from
+memory, with no tools, whether this session:
 
-1. If the task changed a game (a feature, a fix, its look, sound or feel), run
-   `toolkit:game-lessons` for the game-making lessons. A game is a repo or
-   workshop folder with a `pushplay.json` or a `DESIGN.md`, or anything the
-   user calls a game. Skip it for work in pushplay-kit itself.
-2. Always run `toolkit:toolkit-lessons` for everything else: how to work, test,
-   debug, review and ship, in any project. Skip it for work in claude-plugins
-   itself.
+- needed more than one attempt before something worked,
+- had the user correct, reject or ask twice for something,
+- tuned a number to get it right, or
+- found a loaded skill or convention wrong or silent.
+
+None of these: say nothing about lessons. Otherwise, before your final report,
+run `toolkit:game-lessons` for game-making lessons (a game is a repo or workshop
+folder with a `pushplay.json` or a `DESIGN.md`, or anything the user calls a
+game) and `toolkit:toolkit-lessons` for how to work in any project. Each files
+one short `lesson-inbox` issue per session, with no clone and no tests; the user
+turns the inbox into one pull request by asking to harvest lessons in
+pushplay-kit or claude-plugins. Skip `game-lessons` in pushplay-kit and
+`toolkit-lessons` in claude-plugins.
 
 ## Changing these conventions
 

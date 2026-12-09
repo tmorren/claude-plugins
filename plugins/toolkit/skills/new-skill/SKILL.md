@@ -78,5 +78,5 @@ and carry on.
 
 1. Run `claude plugin validate .` from the repo root.
 2. Run the inventory again and check the new item shows up once.
-3. Commit and push to `main`. When `toolkit-lessons` called this skill, push a branch and open a pull request instead, as that skill says.
+3. Commit and push to `main`. When a `toolkit-lessons` harvest called this skill, push a branch and open a pull request instead, as that skill says.
 4. Remind the user that their machines pick up the change at the next start if auto-update is on, or after running `claude plugin marketplace update tmorren` and restarting.
