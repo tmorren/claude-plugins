@@ -1,6 +1,6 @@
 ---
 name: game-lessons
-description: Capture lessons from game work (a feature, a fix, its look, sound or feel) that would help any game of its kind, as a short `lesson-inbox` issue on Visual-Zone-Development/pushplay-kit; and, when the user asks to harvest lessons in pushplay-kit, turn every open inbox issue into one pull request on the game-craft or pushplay skills. Runs after a game task only when the global conventions' lessons check finds something; also use when the user says "what did we learn", "add this to the game kit", or "harvest lessons" in pushplay-kit (in claude-plugins that means toolkit-lessons; anywhere else, ask which). Not for general lessons about how Claude works (use toolkit-lessons) or improving one repo's own agent setup (use mattpocock-skills:retro).
+description: Capture lessons from game work (a feature, a fix, its look, sound or feel) that would help more than one game, as a short `lesson-inbox` issue on Visual-Zone-Development/pushplay-kit; and, when the user asks to harvest lessons in pushplay-kit, turn every open inbox issue into one pull request on the game-craft or pushplay skills. Runs after a game task only when the global conventions' lessons check finds something; also use when the user says "what did we learn", "add this to the game kit", or "harvest lessons" in pushplay-kit (in claude-plugins that means toolkit-lessons; anywhere else, ask which). Not for general lessons about how Claude works (use toolkit-lessons) or improving one repo's own agent setup (use mattpocock-skills:retro).
 ---
 
 # Lessons from game work
@@ -38,8 +38,11 @@ Keep a lesson only if it passes all three:
 
 - **It would change what an agent does**: a number, a technique, a pitfall, an
   order of steps or a check, not something any careful agent already does.
-- **It holds beyond this game**: another game of the same kind (2D or 3D, an
-  engine, a genre, an art style) would hit it too.
+- **It holds for more than this game**: best for every game; at the least,
+  other games of the same kind (2D or 3D, an engine, a genre, an art style)
+  would clearly hit it too. A lesson only this game would hit (its own feature,
+  mechanic or content) is dropped: the user asked on 2026-12-09 for lessons
+  that apply to all games, "or more than one at least".
 - **It held in this game**: a test, a render, a playtest or the user's verdict
   showed it, not a guess.
 
