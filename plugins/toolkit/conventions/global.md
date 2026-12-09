@@ -30,6 +30,8 @@ session by the `toolkit` plugin.
   a separate `git worktree` and fast-forward once the run ends.
 - Run a suite that takes many minutes in the background with a time limit well
   above its CI run time: the default limit can kill it near the end.
+- Before a fix, test or doc relies on how another system behaves (a host app,
+  a server, a companion repo), read that system's code and name the file.
 
 ## Docs are part of done
 
@@ -112,6 +114,11 @@ each pair with `git merge-tree --write-tree --name-only A B`, which touches no
 files. Ones that bump the same version number or regenerate the same files
 conflict with each other: merge them one at a time, and renumber and rebuild the
 next on top before testing it.
+
+Right before pushing to a PR's branch or editing its title or body, read its
+`state` and `merged` again: the user or another session may have merged it since
+you last looked. If it merged, put the new work on a fresh branch from the base
+and a new PR, and leave the merged PR's title and body as they were.
 
 ## Lessons from the session
 
