@@ -30,6 +30,8 @@ session by the `toolkit` plugin.
   a separate `git worktree` and fast-forward once the run ends.
 - Run a suite that takes many minutes in the background with a time limit well
   above its CI run time: the default limit can kill it near the end.
+- Before a fix, test or doc relies on how another system behaves (a host app,
+  a server, a companion repo), read that system's code and name the file.
 
 ## Docs are part of done
 
