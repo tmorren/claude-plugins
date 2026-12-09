@@ -21,6 +21,13 @@ session by the `toolkit` plugin.
   old test to get back to green. Stop, report the failing test and its likely
   cause, and propose the fix first.
 - Name tests by the behaviour they check, e.g. `it('creates a game and returns a join code')`.
+- A CI check that has passed on recent runs fails, and the same commit passes
+  locally: read the check's own source for its time limits before calling it
+  timing, then re-run it once and report the failure, the cause and the
+  re-run. A second failure is a bug to fix, never a reason to re-run again.
+- While a dev server serves a long capture or test run, don't edit, merge or
+  check out files it watches: a reload restarts the run. Do that git work in
+  a separate `git worktree` and fast-forward once the run ends.
 
 ## Docs are part of done
 
