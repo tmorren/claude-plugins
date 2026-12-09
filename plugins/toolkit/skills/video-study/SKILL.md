@@ -96,9 +96,9 @@ adding: say so in a line and stop; the notes file stays for reference.
 
 ## 6. Add the picked ones
 
-**Game-making techniques** go in pushplay-kit. Follow `game-lessons` steps 4–6
-to get the repo, write the changes in and open the pull request, with these
-differences:
+**Game-making techniques** go in pushplay-kit. Follow `game-lessons`'
+`harvest.md` steps 1, 4 and 5 to get the repo, write the changes in and open the
+pull request, with these differences:
 
 - The source is a video, not this session's work, so the "proven in this game"
   bar doesn't apply. Write numbers as starting points to tune, and say in the

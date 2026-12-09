@@ -1,103 +1,88 @@
 ---
 name: game-lessons
-description: After finishing work on a game (a feature, a fix, its look, sound or feel), review the session for lessons that would help any game of its kind, and add them to the game-craft or pushplay skills in Visual-Zone-Development/pushplay-kit as a pull request - in the topic skill, the 2D or 3D part of it, the engine's skill, the genre's sheet or the art style's sheet. Runs on its own at the end of every game task, as the global conventions say; also use when the user says "harvest lessons", "what did we learn", or "add this to the game kit". Not for general lessons about how Claude works (use toolkit-lessons), improving one repo's own agent setup (use mattpocock-skills:retro) or for work in pushplay-kit itself.
+description: Capture lessons from game work (a feature, a fix, its look, sound or feel) that would help any game of its kind, as a short `lesson-inbox` issue on Visual-Zone-Development/pushplay-kit; and, when the user asks to harvest lessons in pushplay-kit, turn every open inbox issue into one pull request on the game-craft or pushplay skills. Runs after a game task only when the global conventions' lessons check finds something; also use when the user says "what did we learn", "add this to the game kit", or "harvest lessons" in pushplay-kit (in claude-plugins that means toolkit-lessons; anywhere else, ask which). Not for general lessons about how Claude works (use toolkit-lessons) or improving one repo's own agent setup (use mattpocock-skills:retro).
 ---
 
 # Lessons from game work
 
-Every game session finds things out: a number that took several tries, a
-pitfall, a skill that was wrong or silent. This skill sends what would help the
-next game back into the game kit, so it isn't learned twice. Most sessions teach
-nothing new, and then the whole skill is one line in the final report.
+Game sessions find things out: a number that took several tries, a pitfall, a
+skill that was wrong or silent. This skill sends what would help the next game
+back to the game kit, in two cheap steps:
 
-## 0. Should it run?
+- **Capture** (this page) runs at the end of a game task. It files one short
+  issue and touches no repo: no clone, no search, no tests.
+- **Harvest** runs only when the user asks. It reads every open inbox issue,
+  drops duplicates and turns the rest into one pull request. When the user asks
+  to harvest, or you are in pushplay-kit, read [harvest.md](harvest.md) and
+  follow it instead of this page.
+
+## 1. Should it run?
 
 Skip it, with no line in the report, when:
 
-- the work is in pushplay-kit itself;
+- the work is in pushplay-kit itself (harvest is the only mode there);
 - the task didn't change the game (questions, research, reviews, a version bump
   or copy edit only);
 - the work failed or was abandoned (a failed attempt *can* teach something, but
   only once the right answer is known);
 - the user said not to, in this session.
 
-## 1. Gather what happened
-
-From this session only:
-
-- The diff of the task (`git diff` against where the task started) and any
-  decisions written into the game's `DESIGN.md`, `STYLE.md` or tuning.
-- The conversation: what took more than one attempt and what finally worked,
-  what the user corrected or rejected, which numbers were tuned and to what,
-  which renders, tests or playtests settled a question.
-- The skills that were loaded: did one say something wrong, leave out the step
-  that mattered, or was there no skill for the job?
-
 ## 2. Pick the lessons
 
-Clone or find pushplay-kit (step 4) first if it isn't at hand, and read its
-`docs/writing-skills.md`, section *Lessons from making games*. It sets the bar
-(changes what an agent does, holds beyond this game, proven in this game) and
-the table of where each kind of lesson goes: a topic skill (under its 2D or 3D
-part when it only holds there), an engine's skill, a genre sheet in the `genres`
-skill, an art style's sheet, the `pushplay` plugin, or nowhere.
+Look back over this session only: what took more than one attempt and what
+finally worked, what the user corrected or rejected, which numbers were tuned
+and to what, which render, test or playtest settled a question, and which loaded
+skill said something wrong or left out the step that mattered.
 
-Write each candidate as one line: the lesson, its evidence in this session, and
-its home. Then:
+Keep a lesson only if it passes all three:
 
-- Search the skills for it (`grep -ri` across `plugins/`). Already said where
-  it belongs: drop it. Contradicted: the fix is the lesson. Said only in an
-  engine's skill (or one genre's sheet) but true for any game: the lesson is
-  its general form in the topic skill, leaving the engine's skill its specifics.
-- Drop anything that holds only for this game, or rests on a guess.
-- Check open pull requests on pushplay-kit whose title starts with `Lessons:`
-  (`gh api 'repos/Visual-Zone-Development/pushplay-kit/pulls?state=open&per_page=100'`)
-  and drop what one of them already adds.
+- **It would change what an agent does**: a number, a technique, a pitfall, an
+  order of steps or a check, not something any careful agent already does.
+- **It holds beyond this game**: another game of the same kind (2D or 3D, an
+  engine, a genre, an art style) would hit it too.
+- **It held in this game**: a test, a render, a playtest or the user's verdict
+  showed it, not a guess.
 
-Nothing left: add "Game lessons: nothing new for the game kit." to the final
-report and stop.
+Don't search the kit for it or clone anything: duplicates are dropped at
+harvest, where the kit is at hand. Nothing left: stop, with no line in the
+report.
 
 ## 3. Strip out the game
 
-pushplay-kit is public and games can be private. A lesson never names the game,
-its characters, maps or files, and never copies its code. Say what kind of game
-it is ("a 3D arena shooter", "a 2D platformer with a tile map") and state the
-lesson in general terms, with numbers and the condition they were measured
-under.
+pushplay-kit and its issues are public, and games can be private. A lesson never
+names the game, its characters, maps or files, and never copies its code. Say
+what kind of game it is ("a 3D arena shooter", "a 2D platformer with a tile
+map") and state the lesson in general terms, with numbers and the condition
+they were measured under.
 
-## 4. Get pushplay-kit
+## 4. File it
 
-- Look for a clone first: a sibling folder such as `../pushplay-kit`, or any
-  folder whose `git remote get-url origin` is
-  `Visual-Zone-Development/pushplay-kit`.
-- In a cloud session without one, attach the repo with the session's
-  repo-attach tool, then clone it as that tool says.
-- Branch from the latest `main`. Use the branch the session was given for
-  pushplay-kit if it has one, otherwise `lessons/<yyyy-mm-dd>-<topic>`. Never
-  commit to `main`: a push there reaches every game.
-- No access at all: list the lessons in the final report, say why they weren't
-  added, and stop.
+Write the body to a file in the scratchpad, one block per lesson:
 
-## 5. Write them in
+```markdown
+### <the lesson in one line>
+- **Kind of game:** <e.g. a 3D arena shooter in Babylon.js>
+- **Lesson:** <what to do, with numbers and the condition they were measured under>
+- **Evidence:** <what showed it, in general terms>
+- **Likely home:** <topic skill / engine skill / genre sheet / art-style sheet / pushplay plugin>, e.g. `game-feel`
+```
 
-Follow pushplay-kit's `AGENTS.md` and `docs/writing-skills.md`. Read the whole
-target skill (or sheet) before editing it, and put each lesson at the step where
-an agent needs it, editing an existing line rather than adding a section
-wherever you can. A lesson for a genre with no sheet gets a new sheet from the
-`genres` skill's template, and its row in that skill's table.
+File one issue per session. If this session already filed one, add the new
+lessons to it as a comment instead.
 
-Then run `npm run lint` and `npm test` in pushplay-kit (setup for the tests is in
-its `AGENTS.md`). Both must pass; if the tests can't run here, say so in the pull
-request.
+```bash
+gh api repos/Visual-Zone-Development/pushplay-kit/issues \
+  -f title='Lesson inbox: <short topics>' -F body=@<body-file> \
+  -f 'labels[]=lesson-inbox' --jq .html_url
+gh api repos/Visual-Zone-Development/pushplay-kit/issues/<n>/comments -F body=@<body-file>
+```
 
-## 6. Open the pull request
+In a cloud session, attach pushplay-kit with push access using the session's
+repo-attach tool first (don't clone it). No access at all: list the lessons in
+the final report and say why they weren't filed.
 
-Commit, push the branch and open a pull request on pushplay-kit, following its
-pull request template if it has one, otherwise the global conventions:
+## 5. Report
 
-- **Title:** `Lessons: <what it adds>`, e.g. `Lessons: coyote time on moving platforms, toon outline cost`.
-- **Body:** a Before and After line per lesson, its evidence from the session
-  (described in general terms, as in step 3), and where it went and why.
-
-One pull request per session. Then give the user one line per lesson and the
-pull request's link in the final report.
+One line in the final report: "Game lessons: <n> filed in <issue link>." The
+user merges them into the kit in batches by asking to harvest lessons in
+pushplay-kit.
