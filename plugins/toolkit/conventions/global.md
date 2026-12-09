@@ -21,6 +21,9 @@ session by the `toolkit` plugin.
   old test to get back to green. Stop, report the failing test and its likely
   cause, and propose the fix first.
 - Name tests by the behaviour they check, e.g. `it('creates a game and returns a join code')`.
+- Before telling the user about a bug you noticed in passing (a missing file,
+  a dead path), confirm it where it would show: in version control and in what
+  the app actually loads, or by reproducing it. One listing or grep is not proof.
 - A CI check that has passed on recent runs fails, and the same commit passes
   locally: read the check's own source for its time limits before calling it
   timing, then re-run it once and report the failure, the cause and the
