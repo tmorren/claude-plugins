@@ -107,6 +107,11 @@ files. Ones that bump the same version number or regenerate the same files
 conflict with each other: merge them one at a time, and renumber and rebuild the
 next on top before testing it.
 
+Right before pushing to a PR's branch or editing its title or body, read its
+`state` and `merged` again: the user or another session may have merged it since
+you last looked. If it merged, put the new work on a fresh branch from the base
+and a new PR, and leave the merged PR's title and body as they were.
+
 ## Lessons from the session
 
 When you finish a task that changed something and its checks pass, run these
