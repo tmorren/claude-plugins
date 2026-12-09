@@ -30,8 +30,8 @@ stop.
 ## 3. Sort the lessons
 
 Read pushplay-kit's `docs/writing-skills.md`, section *Lessons from making
-games*. It sets the bar (changes what an agent does, holds for any game,
-proven there) and the table of where each kind of lesson goes.
+games*. It sets the bar (changes what an agent does, holds for more than
+the game it came from, proven there) and the table of where each kind of lesson goes.
 
 For each lesson in the inbox:
 
@@ -41,8 +41,8 @@ For each lesson in the inbox:
   general form in the topic skill, leaving the engine's skill its specifics.
 - Merge lessons from different issues that say the same thing; keep the
   clearest numbers and both conditions.
-- Drop anything below the bar, including a lesson that only helps one kind of
-  game (one genre, style or engine), and strip anything that names a game.
+- Drop anything below the bar, including a lesson only its own game would hit,
+  and strip anything that names a game.
 - Pick its home from the table. An issue's *Likely home* is a hint, not a rule.
 
 Keep a list: issue, lesson, and either the file it goes in or why it was dropped.
