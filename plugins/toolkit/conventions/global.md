@@ -30,6 +30,11 @@ session by the `toolkit` plugin.
   a separate `git worktree` and fast-forward once the run ends.
 - Run a suite that takes many minutes in the background with a time limit well
   above its CI run time: the default limit can kill it near the end.
+- If a cloud session refuses a package manager's GitHub archive downloads
+  (Composer's `Could not authenticate against github.com` is a 403 from the
+  proxy), install from git instead: `composer install --prefer-source` with
+  `COMPOSER_PROCESS_TIMEOUT=0`. Give a locked package with no `source`, such as
+  `phpstan/phpstan`, a git `source` for that run only, then restore the lock file.
 
 ## Docs are part of done
 
@@ -76,6 +81,12 @@ isn't finished. Each repo documents its own seeding commands.
 Never commit secrets, or put them into API responses, events, logs, docs or
 client bundles. Keep public client config (publishable keys, base URLs)
 clearly separate from secrets. Flag any exposure during review.
+
+Before a private repo becomes public, check its whole history, not just the
+tree, for secrets and for third-party files whose licence forbids publishing
+them raw (sample packs, store models, animation exports). Old commits and pull
+request refs keep them reachable after deletion, so if any turn up, publish a
+fresh repo from a clean snapshot instead of flipping the old one.
 
 ## Issues and tickets
 
