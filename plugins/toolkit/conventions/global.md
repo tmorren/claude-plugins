@@ -31,6 +31,12 @@ session by the `toolkit` plugin.
 - Run a suite that takes many minutes in the background with a time limit well
   above its CI run time: the default limit can kill it near the end.
 
+## Formatting
+
+- Run a formatter only where the repo sets one up (a config file or a format
+  script), and then on the lines you changed. Run with its defaults over a
+  whole file, it rewrites every line and buries the change in the diff.
+
 ## Docs are part of done
 
 - For every change to a feature, contract, state shape or flow, decide whether
