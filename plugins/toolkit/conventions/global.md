@@ -77,6 +77,12 @@ Never commit secrets, or put them into API responses, events, logs, docs or
 client bundles. Keep public client config (publishable keys, base URLs)
 clearly separate from secrets. Flag any exposure during review.
 
+Before a private repo becomes public, check its whole history, not just the
+tree, for secrets and for third-party files whose licence forbids publishing
+them raw (sample packs, store models, animation exports). Old commits and pull
+request refs keep them reachable after deletion, so if any turn up, publish a
+fresh repo from a clean snapshot instead of flipping the old one.
+
 ## Issues and tickets
 
 Agents write tickets in the `to-tickets` format (What to build / Blocked by /
