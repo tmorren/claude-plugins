@@ -30,6 +30,11 @@ session by the `toolkit` plugin.
   a separate `git worktree` and fast-forward once the run ends.
 - Run a suite that takes many minutes in the background with a time limit well
   above its CI run time: the default limit can kill it near the end.
+- If a cloud session refuses a package manager's GitHub archive downloads
+  (Composer's `Could not authenticate against github.com` is a 403 from the
+  proxy), install from git instead: `composer install --prefer-source` with
+  `COMPOSER_PROCESS_TIMEOUT=0`. Give a locked package with no `source`, such as
+  `phpstan/phpstan`, a git `source` for that run only, then restore the lock file.
 
 ## Docs are part of done
 
