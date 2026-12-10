@@ -34,7 +34,7 @@
 //   node browser.mjs pad connect | pad disconnect     --id <id>
 //   node browser.mjs key down|up <key>   --id <id>   (hold a key across commands)
 //   node browser.mjs key hold <key> <ms> --id <id>
-//   node browser.mjs mouse <x> <y> [move|click|right] --id <id>   (CSS pixels; default click)
+//   node browser.mjs mouse <x> <y> [move|click|right|down|up] --id <id>   (CSS pixels; default click; down and up hold the button across commands)
 //   node browser.mjs tap <x> <y>         --id <id>   (touch tap, CSS pixels; needs --touch or mobile)
 //   node browser.mjs wait <ms>           --id <id>   (let the page run, then snapshot)
 //   node browser.mjs eval <expression>   --id <id>   (prints the result as JSON)
@@ -372,6 +372,7 @@ async function runServer(id, url, flags) {
     },
     mouse: async ([x, y, how = 'click']) => {
       if (how === 'move') return page.mouse.move(Number(x), Number(y));
+      if (how === 'down' || how === 'up') { await page.mouse.move(Number(x), Number(y)); return page.mouse[how](); }
       return page.mouse.click(Number(x), Number(y), { button: how === 'right' ? 'right' : 'left' });
     },
     tap: async ([x, y]) => page.touchscreen.tap(Number(x), Number(y)),

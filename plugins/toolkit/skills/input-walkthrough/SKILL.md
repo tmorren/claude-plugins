@@ -108,7 +108,7 @@ Brief for each subagent, with the setup file pasted in full:
 > node "$B" start <url> --id <setup-id> <the setup's browser flags>
 > node "$B" pad press|hold <button> [ms] / pad stick left|right <x> <y> <ms> / pad connect|disconnect
 > node "$B" press <key> / key down|up <key> / key hold <key> <ms>
-> node "$B" click <ref|text> / mouse <x> <y> [move|click|right] / tap <x> <y> / scroll [down|up]
+> node "$B" click <ref|text> / mouse <x> <y> [move|click|right|down|up] / tap <x> <y> / scroll [down|up]
 > node "$B" wait <ms>
 > node "$B" eval <expression>
 > node "$B" screenshot <out>/screens/<setup-id>/NN-<screen>.png --id <setup-id>
