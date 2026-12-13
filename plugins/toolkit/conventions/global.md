@@ -51,7 +51,10 @@ GitHub draws it.
 Before planning or building a change to how a screen looks or is laid out, draw
 two or three different options as mock-ups the user can see (a design canvas or
 page artifact) and let them pick one; a plan that describes a layout in words is
-not enough. The user asked for this on 2026-12-09.
+not enough. Make them look finished (real type, colour and content, not
+wireframes). For a new look or style, offer four or more, with its separate
+parts (the screens, a badge or card style) as their own choices to mix. The user
+asked for this on 2026-12-09.
 
 ## Steps the user has to do
 
