@@ -41,7 +41,15 @@ For each lesson in the inbox:
   general form in the topic skill, leaving the engine's skill its specifics.
 - Merge lessons from different issues that say the same thing; keep the
   clearest numbers and both conditions.
-- Drop anything below the bar, and strip anything that names a game.
+- Drop anything below the bar, and strip anything that names a game. Read
+  each lesson down to its principle: the recipe, the tuned values and the story
+  stay in the pull request.
+- A lesson the kit caused or could catch becomes a kit issue (What to build /
+  Blocked by / Acceptance criteria), linked from the pull request, not a skill
+  line.
+- Where a lesson lands on a line that is already a recipe or one game's
+  numbers, shorten that line in the same change. A harvest that adds nothing is
+  fine: close the issues with a line each on why.
 - Pick its home from the table. An issue's *Likely home* is a hint, not a rule.
 
 Keep a list: issue, lesson, and either the file it goes in or why it was dropped.
