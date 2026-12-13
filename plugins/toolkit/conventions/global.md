@@ -119,8 +119,7 @@ When a task that changed something is done and its checks pass, check from
 memory, with no tools, whether this session:
 
 - needed more than one attempt before something worked,
-- had the user correct, reject or ask twice for something,
-- tuned a number to get it right, or
+- had the user correct, reject or ask twice for something, or
 - found a loaded skill or convention wrong or silent.
 
 None of these: say nothing about lessons. Otherwise, before your final report,

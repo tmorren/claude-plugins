@@ -1,6 +1,6 @@
 ---
 name: game-lessons
-description: Capture lessons from game work (a feature, a fix, its look, sound or feel) that would help any game of its kind, as a short `lesson-inbox` issue on Visual-Zone-Development/pushplay-kit; and, when the user asks to harvest lessons in pushplay-kit, turn every open inbox issue into one pull request on the game-craft or pushplay skills. Runs after a game task only when the global conventions' lessons check finds something; also use when the user says "what did we learn", "add this to the game kit", or "harvest lessons" in pushplay-kit (in claude-plugins that means toolkit-lessons; anywhere else, ask which). Not for general lessons about how Claude works (use toolkit-lessons) or improving one repo's own agent setup (use mattpocock-skills:retro).
+description: Capture lessons from game work (a feature, a fix, its look, sound or feel) that would help games unlike the one it came from, as a short `lesson-inbox` issue on Visual-Zone-Development/pushplay-kit; and, when the user asks to harvest lessons in pushplay-kit, turn every open inbox issue into one pull request on the game-craft or pushplay skills. Runs after a game task only when the global conventions' lessons check finds something; also use when the user says "what did we learn", "add this to the game kit", or "harvest lessons" in pushplay-kit (in claude-plugins that means toolkit-lessons; anywhere else, ask which). Not for general lessons about how Claude works (use toolkit-lessons) or improving one repo's own agent setup (use mattpocock-skills:retro).
 ---
 
 # Lessons from game work
@@ -34,14 +34,28 @@ finally worked, what the user corrected or rejected, which numbers were tuned
 and to what, which render, test or playtest settled a question, and which loaded
 skill said something wrong or left out the step that mattered.
 
-Keep a lesson only if it passes all three:
+Every line in a kit skill becomes a rule for every game, so most of what a
+session finds out stays in its game (its `DESIGN.md`, its tests). Keep a lesson
+only if it passes all of these (pushplay-kit's `docs/writing-skills.md`,
+*Lessons from making games*, is the full bar):
 
-- **It would change what an agent does**: a number, a technique, a pitfall, an
-  order of steps or a check, not something any careful agent already does.
-- **It holds beyond this game**: another game of the same kind (2D or 3D, an
-  engine, a genre, an art style) would hit it too.
-- **It held in this game**: a test, a render, a playtest or the user's verdict
-  showed it, not a guess.
+- **A mistake, not a preference**: a pitfall, a wrong default, a missing check
+  or a step in the wrong order. What the user liked or rejected on this game (a
+  layout, a sound palette, where a button sits) is its taste, and belongs in
+  the game's own `DESIGN.md`. A number tuned for this game's content is not a
+  lesson either.
+- **It helps games unlike this one**: you can name two games of other kinds
+  (other genres for a topic, other games in the engine for an engine) that
+  would hit it. If the only ones you can name are this game in another setting,
+  drop it.
+- **The principle, not the recipe**: one or two sentences, with at most one
+  number and the condition it was measured under. The story of how it was found
+  goes under *Evidence*.
+- **Not a kit bug**: if PushPlay's kit, runtime files or check caused it or
+  could catch it, say so under *Kit fix*: the harvest files a kit issue rather
+  than writing a workaround into a skill.
+- **It would change what an agent does, and it held**: not something any
+  careful agent already does, and a test, a render or a playtest showed it.
 
 Don't search the kit for it or clone anything: duplicates are dropped at
 harvest, where the kit is at hand. Nothing left: stop, with no line in the
@@ -61,8 +75,10 @@ Write the body to a file in the scratchpad, one block per lesson:
 
 ```markdown
 ### <the lesson in one line>
-- **Kind of game:** <e.g. a 3D arena shooter in Babylon.js>
-- **Lesson:** <what to do, with numbers and the condition they were measured under>
+- **Came from:** <e.g. a 3D arena shooter in Babylon.js>
+- **Other games it would help:** <two of other kinds, e.g. a 2D platformer, a puzzle game>
+- **Lesson:** <the principle in one or two sentences; at most one number, with its condition>
+- **Kit fix:** <what the kit could fix or check instead, or "none">
 - **Evidence:** <what showed it, in general terms>
 - **Likely home:** <topic skill / engine skill / genre sheet / art-style sheet / pushplay plugin>, e.g. `game-feel`
 ```
